@@ -3,11 +3,13 @@ import { LoginPage } from '../POM/loginPage';
 import { InventoryPage } from '../POM/inventoryPage';
 import { YourCartPage } from '../POM/yourCartPage';
 import { CheckoutPage } from '../POM/checkoutPage';
+import { DynamicCatalogPage } from '../POM/dynamicCatalogPage';
 import { ConfigManager, AppConfig } from '../config/ConfigManager';
 import { testUsers } from '../test-data/users.data';
 import { productsData } from '../test-data/products.data';
 import { messagesData } from '../test-data/messages.data';
 import { checkoutData, checkoutValidationCases } from '../test-data/checkout.data';
+import { dynamicCatalogData } from '../test-data/dynamicCatalog.data';
 import { CustomerMother } from '../test-data/mothers/CustomerMother';
 import { UserMother } from '../test-data/mothers/UserMother';
 import { CustomerBuilder } from '../test-data/builders/CustomerBuilder';
@@ -20,6 +22,7 @@ type MyFixtures = {
     inventoryPage: InventoryPage;
     yourCartPage: YourCartPage;
     checkoutPage: CheckoutPage;
+    dynamicCatalogPage: DynamicCatalogPage;
 
     // Singleton Configuration
     appConfig: Readonly<AppConfig>;
@@ -38,6 +41,7 @@ type MyFixtures = {
     messagesData: typeof messagesData;
     checkoutData: typeof checkoutData;
     checkoutValidationCases: typeof checkoutValidationCases;
+    dynamicCatalogData: typeof dynamicCatalogData;
 };
 
 // Extend the base test with custom page fixtures, config, mothers, and builders
@@ -46,6 +50,7 @@ export const test = baseTest.extend<MyFixtures>({
     inventoryPage: async ({ page }, use) => use(new InventoryPage(page)),
     yourCartPage: async ({ page }, use) => use(new YourCartPage(page)),
     checkoutPage: async ({ page }, use) => use(new CheckoutPage(page)),
+    dynamicCatalogPage: async ({ page }, use) => use(new DynamicCatalogPage(page)),
 
     appConfig: async ({ }, use) => use(ConfigManager.getInstance().config),
 
@@ -60,11 +65,13 @@ export const test = baseTest.extend<MyFixtures>({
     messagesData: async ({ }, use) => use(messagesData),
     checkoutData: async ({ }, use) => use(checkoutData),
     checkoutValidationCases: async ({ }, use) => use(checkoutValidationCases),
+    dynamicCatalogData: async ({ }, use) => use(dynamicCatalogData),
 });
 
 // Re-export expect and test datasets so test files only need to import from this single fixture file
 export { expect } from '@playwright/test';
 export { checkoutValidationCases, checkoutData } from '../test-data/checkout.data';
+export { dynamicCatalogData } from '../test-data/dynamicCatalog.data';
 export { testUsers } from '../test-data/users.data';
 export { productsData } from '../test-data/products.data';
 export { messagesData } from '../test-data/messages.data';
