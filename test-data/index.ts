@@ -7,4 +7,5 @@ export * from './messages.data';
 export * from './products.data';
 export * from './users.data';
 export * from './checkout.data';
+export * from './dynamicCatalog.data';
 
